@@ -1,0 +1,53 @@
+On this page, we document some facts about data returned from the WB IDS API endpoint and from helper packages utilized by this package.
+
+# Geography data
+
+```R
+geographies_raw <- perform_request("country")
+```
+
+The data returned upon request for the `country` resource is a nested JSON array that looks like this:
+
+```json
+[
+    {
+        "id": "6",
+        "name": "International Debt Statistics",
+        "concept": [
+            {
+                "id": "country",
+                "name": "country",
+                "variable": [
+                    {
+                        "id": "AFG",
+                        "value": "Afghanistan"
+                    },
+                    {
+                        "id": "AGO",
+                        "value": "Angola"
+                    }, ...
+                ]
+            }
+        ]
+    }
+]
+```
+
+R interprets the `[]` objects as lists and `{}` as named lists. We can convert a list of named lists stored in the "variable" key to a tibble with `purrr::map_dfr(geographies_raw[[1]]$concept[[1]]$variable, as_tibble)`.
+
+Additionally, we can get a very nice table of tidy geography mappings from Christoph Scheuch's `wbwdi` package:
+
+```R
+colnames(geographies_wdi)
+```
+
+```
+ [1] "geography_id"          "geography_iso2code"    "geography_name"
+ [4] "geography_type"        "capital_city"          "region_id"
+ [7] "region_iso2code"       "region_name"           "admin_region_id"
+[10] "admin_region_iso2code" "admin_region_name"     "lending_type_id"
+[13] "lending_type_iso2code" "lending_type_name"     "longitude"
+[16] "latitude"
+```
+
+The `geography_type` column is either "Region" or "Country".
