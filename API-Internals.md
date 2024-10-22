@@ -54,3 +54,16 @@ colnames(geographies_wdi)
 ```
 
 The `geography_type` column is either "Region" or "Country".
+
+This can be supplemented with the `country_codes` table from the `stdgeography` package:
+
+```R
+colnames(country_codes)
+```
+
+```
+ [1] "country"               "is_wb_country"         "wb_name"
+ [4] "cldr_short_en"         "iso2c"                 "iso3c"
+ [7] "iso3n"                 "imf"                   "continent"
+[10] "country_name_en_regex"
+```
