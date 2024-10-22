@@ -25,7 +25,10 @@ The data returned upon request for the `country` resource is a nested JSON array
                     {
                         "id": "AGO",
                         "value": "Angola"
-                    }, ...
+                    },
+                    {
+                        "...": "..."
+                    },
                 ]
             }
         ]
