@@ -1,5 +1,7 @@
 On this page, we document some facts about data returned from the WB IDS API endpoint and from helper packages utilized by this package.
 
+Guide: https://worldbank.github.io/debt-data/api-guide/ids-api-guide-r-1.html
+
 # Geography data
 
 ```R
