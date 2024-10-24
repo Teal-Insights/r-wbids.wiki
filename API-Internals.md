@@ -170,3 +170,76 @@ The data returned upon request for the `time` resource is a nested JSON array th
   }
 ] 
 ```
+# Metadata
+```R
+ids_pr_indicators <- perform_request("indicators")
+```
+
+The data returned upon request for the `time` resource is a nested JSON array that looks like this:
+```json
+[
+  {
+    "id": ["BM.GSR.TOTL.CD"],
+    "name": ["Imports of goods, services and primary income (BoP, current US$)"],
+    "unit": [""],
+    "source": {
+      "id": ["6"],
+      "value": ["International Debt Statistics"]
+    },
+    "sourceNote": ["Imports of goods, services and primary income is the sum of goods imports, service imports and primary income payments. Data are in current U.S. dollars."],
+    "sourceOrganization": ["International Monetary Fund, Balance of Payments Statistics Yearbook and data files."],
+    "topics": [
+      {
+        "id": ["3"],
+        "value": ["Economy & Growth"]
+      },
+      {
+        "id": ["20"],
+        "value": ["External Debt"]
+      },
+      {
+        "id": ["21"],
+        "value": ["Trade"]
+      }
+    ]
+  },
+  {
+    "id": ["BN.CAB.XOKA.CD"],
+    "name": ["Current account balance (BoP, current US$)"],
+    "unit": [""],
+    "source": {
+      "id": ["6"],
+      "value": ["International Debt Statistics"]
+    },
+    "sourceNote": ["Current account balance is the sum of net exports of goods and services, net primary income, and net secondary income. Data are in current U.S. dollars."],
+    "sourceOrganization": ["International Monetary Fund, Balance of Payments Statistics Yearbook and data files."],
+    "topics": [
+      {
+        "id": ["3"],
+        "value": ["Economy & Growth"]
+      },
+      {
+        "id": ["20"],
+        "value": ["External Debt"]
+      }
+    ]
+  },
+  {
+    "id": ["BX.GRT.EXTA.CD.DT"],
+    "name": ["Grants, excluding technical cooperation (current US$)"],
+    "unit": [""],
+    "source": {
+      "id": ["6"],
+      "value": ["International Debt Statistics"]
+    },
+    "sourceNote": ["Grants are defined as legally binding commitments that obligate a specific value of funds available for disbursement for which there is no repayment requirement. Data are in current U.S. dollars."],
+    "sourceOrganization": ["World Bank, International Debt Statistics."],
+    "topics": [
+      {
+        "id": ["20"],
+        "value": ["External Debt"]
+      }
+    ]
+  },
+]
+```
