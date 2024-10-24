@@ -76,7 +76,31 @@ ids_pr_ca <- perform_request("counterpart-area")
 
 The data returned upon request for the `Counterpart` resource is a nested JSON array that looks like this:
 ```json
-
+[
+  {
+    "id": ["6"],
+    "name": ["International Debt Statistics"],
+    "concept": [
+      {
+        "id": ["counterpart-area"],
+        "name": ["counterpart-area"],
+        "variable": [
+          {
+            "id": ["001"],
+            "value": ["Austria"]
+          },
+          {
+            "id": ["002"],
+            "value": ["Belgium"]
+          },
+          {
+            "...": "..."
+          },
+        ]
+      }
+    ]
+  }
+]
 ```
 
 # Series data
@@ -86,7 +110,31 @@ ids_pr_series <- perform_request("series")
 
 The data returned upon request for the `series` resource is a nested JSON array that looks like this:
 ```json
-
+[
+  {
+    "id": ["6"],
+    "name": ["International Debt Statistics"],
+    "concept": [
+      {
+        "id": ["series"],
+        "name": ["series"],
+        "variable": [
+          {
+            "id": ["BM.GSR.TOTL.CD"],
+            "value": ["Imports of goods, services and primary income (current US$)"]
+          },
+          {
+            "id": ["BN.CAB.XOKA.CD"],
+            "value": ["Current account balance (current US$)"]
+          },
+          {
+            "...": "..."
+          },
+        ]
+      }
+    ]
+  }
+]
 ```
 
 # Time data
@@ -96,5 +144,29 @@ ids_years <- ids_get_unique_values("time")
 
 The data returned upon request for the `time` resource is a nested JSON array that looks like this:
 ```json
-
+[
+  {
+    "id": ["6"],
+    "name": ["International Debt Statistics"],
+    "concept": [
+      {
+        "id": ["time"],
+        "name": ["time"],
+        "variable": [
+          {
+            "id": ["YR1970"],
+            "value": ["1970"]
+          },
+          {
+            "id": ["YR1971"],
+            "value": ["1971"]
+          },
+          {
+            "...": "..."
+          }
+        ]
+      }
+    ]
+  }
+] 
 ```
