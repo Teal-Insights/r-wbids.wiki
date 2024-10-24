@@ -175,7 +175,7 @@ The data returned upon request for the `time` resource is a nested JSON array th
 ids_pr_indicators <- perform_request("indicators")
 ```
 
-The data returned upon request for the `time` resource is a nested JSON array that looks like this:
+The data returned upon request for the `metadata` resource is a nested JSON array that looks like this:
 ```json
 [
   {
