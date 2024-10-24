@@ -69,8 +69,32 @@ colnames(country_codes)
  [7] "iso3n"                 "imf"                   "continent"
 [10] "country_name_en_regex"
 ```
-# Counter part data
+# Counterpart data
+```R
+ids_pr_ca <- perform_request("counterpart-area")
+```
+
+The data returned upon request for the `Counterpart` resource is a nested JSON array that looks like this:
+```json
+
+```
 
 # Series data
+```R
+ids_pr_series <- perform_request("series")
+```
+
+The data returned upon request for the `series` resource is a nested JSON array that looks like this:
+```json
+
+```
 
 # Time data
+```R
+ids_years <- ids_get_unique_values("time")
+```
+
+The data returned upon request for the `time` resource is a nested JSON array that looks like this:
+```json
+
+```
