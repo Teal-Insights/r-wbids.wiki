@@ -139,7 +139,7 @@ The data returned upon request for the `series` resource is a nested JSON array 
 
 # Time data
 ```R
-ids_years <- ids_get_unique_values("time")
+ids_years <- perform_request("time")
 ```
 
 The data returned upon request for the `time` resource is a nested JSON array that looks like this:
