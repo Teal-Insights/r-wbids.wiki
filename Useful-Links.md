@@ -5,7 +5,7 @@
 * https://datacatalogapi.worldbank.org/ddhxext/DatasetDownload?dataset_unique_id=0038015&version_id=
 
 ## Bulk download
-There is a JSON file you may find useful. Here is an R code to get resources and indicators:
+We can use the JSON file (link)[https://datacatalogapi.worldbank.org/ddhxext/DatasetDownload?dataset_unique_id=0038015&version_id=] to download files in bulk. Here is an R code to get resources and indicators:
 
 ### Resources - Individual links to each downloadable file (plus extension eg .xlsx).
 ```R
