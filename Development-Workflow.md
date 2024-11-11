@@ -1,3 +1,5 @@
+## Issue Resolution
+
 The typical workflow to resolve issues is as follows:
 
 1. Create an [issue on GitHub](https://github.com/Teal-Insights/r-wbids/issues) where you briefly describe the intended changes and their goals. Tag persons from which you might need additional inputs or approvals in the issue description text (they should get an email). You can get feedback as early as possible, not just when you create the pull request. 
@@ -12,3 +14,7 @@ The typical workflow to resolve issues is as follows:
 1. Get the approval of at least one person.
 1. Make sure that your PR is up to date with the main branch.
 1. Merge the PR to main. 
+
+## CRAN Releases
+
+Run `[usethis::use_release_issue()](https://usethis.r-lib.org/reference/use_release_issue.html)` and follow the steps outlined in the issue. 
