@@ -17,4 +17,4 @@ The typical workflow to resolve issues is as follows:
 
 ## CRAN Releases
 
-Run `[usethis::use_release_issue()](https://usethis.r-lib.org/reference/use_release_issue.html)` and follow the steps outlined in the issue. 
+Run `usethis::use_release_issue()` and follow the steps outlined in the issue. 
