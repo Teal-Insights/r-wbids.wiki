@@ -17,10 +17,32 @@ The typical workflow to resolve issues is as follows:
 
 ## CRAN Releases
 
-In your local R project, run `usethis::use_release_issue(version="x.x.x")`, replacing the Xes with your target version number. This will create a Github issue with a release checklist. The items are grouped into three groups.
+In your local R project, run `usethis::use_release_issue(version="x.x.x")`, replacing the Xes with your target version number. This will create a Github issue with a release checklist. (Ultimately we may want to create our own release checklist, because in my opinion there are some problems with the auto-generated one.)
 
-Create a new branch for your version release. On this branch, complete the first set of checklist items. (The `usethis::use_github_links()` and `urlchecker::url_check()` will probably raise some alerts you can ignore.) When done, open a pull request from your branch on Github and merge to main. (If the pull request is linked to the release issue, it may close the issue, and you may need to reopen it.)
+The items are grouped into three groups. 
 
-In your local R project, navigate to the main branch and run a `git pull`. The complete the second group of checklist items.
+### The first group
 
-Wait for CRAN notice of acceptance, and complete the third group.
+Create a new branch for your version release. On this branch, complete the first set of checklist items.
+
+You should do `usethis::use_version()` as part of the first group of checklist items rather than the second, as the checklist wants. Otherwise, your CRAN check may complain about having a development version number.
+
+You can skip the `usethis::use_github_links()` item. (It will ask if you want to overwrite the URL field; you should say no.) The `urlchecker::url_check()` will probably raise an alert about a broken URL.
+
+As long as the URL passes a manual check (that is, you're able to navigate to it in your browser), you can ignore it. It's just because the automated URL checker doesn't like dynamically rendered websites.
+
+When done, open a pull request from your branch on Github and merge to main. (If the pull request is linked to the release issue, it may close the issue, and you may need to reopen it.)
+
+In your local R project, navigate to the main branch and run a `git pull`.
+
+### The second group
+
+Then complete the second group of checklist items. In `cran-comments.md`, paste your R CMD check results, explain any unresolved notes that you think are false alarms, and indicate that you have resolved any requested changes from the CRAN maintainers.
+
+Wait for CRAN notice of acceptance. 
+
+### The third group
+
+Now complete the third group of checklist items. When you run `devtools::submit_cran()`, a `CRAN-SUBMISSION` file will be created. This doesn't get committed to version control, but you shouldn't manually delete it.
+
+After the submission is accepted to CRAN, run `usethis::use_github_release()` to create a Github release. This uses information from `CRAN-SUBMISSION` and will auto-delete that file when done.
