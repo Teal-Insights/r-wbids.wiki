@@ -17,4 +17,10 @@ The typical workflow to resolve issues is as follows:
 
 ## CRAN Releases
 
-Run `usethis::use_release_issue()` and follow the steps outlined in the issue. 
+In your local R project, run `usethis::use_release_issue(version="x.x.x")`, replacing the Xes with your target version number. This will create a Github issue with a release checklist. The items are grouped into three groups.
+
+Create a new branch for your version release. On this branch, complete the first set of checklist items. (The `usethis::use_github_links()` and `urlchecker::url_check()` will probably raise some alerts you can ignore.) When done, open a pull request from your branch on Github and merge to main. (If the pull request is linked to the release issue, it may close the issue, and you may need to reopen it.)
+
+In your local R project, navigate to the main branch and run a `git pull`. The complete the second group of checklist items.
+
+Wait for CRAN notice of acceptance, and complete the third group.
